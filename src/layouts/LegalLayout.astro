@@ -1,0 +1,305 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	current: 'privacy' | 'terms';
+}
+
+const { title, description, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="description" content={description} />
+		<meta name="author" content="Sanan Maarouf" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)" />
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<title>{title}</title>
+		<style is:global>
+			:root {
+				--bg: #f7f3ec;
+				--text: #211d19;
+				--muted: #574f46;
+				--line: #d8cfc2;
+				--accent: #8a381d;
+				--focus: #1d4ed8;
+				--font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+					Helvetica, Arial, sans-serif;
+				--font-heading: Georgia, "Times New Roman", serif;
+				color-scheme: light;
+			}
+
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--bg: #151311;
+					--text: #f2ece3;
+					--muted: #bdb3a6;
+					--line: #3b342d;
+					--accent: #f0a382;
+					--focus: #93b4ff;
+					color-scheme: dark;
+				}
+			}
+
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
+
+			html {
+				background: var(--bg);
+				color: var(--text);
+				-webkit-text-size-adjust: 100%;
+			}
+
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--text);
+				font-family: var(--font-body);
+				font-size: 1.0625rem;
+				line-height: 1.65;
+			}
+
+			.skip-link {
+				position: absolute;
+				left: 1rem;
+				top: -4rem;
+				padding: 0.5rem 0.75rem;
+				border: 2px solid var(--accent);
+				background: var(--bg);
+				color: var(--text);
+				z-index: 10;
+			}
+
+			.skip-link:focus {
+				top: 1rem;
+			}
+
+			.page-header,
+			.page-footer,
+			main {
+				width: min(100% - 2.5rem, 44rem);
+				margin-inline: auto;
+			}
+
+			.page-header {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.5rem 1.5rem;
+				padding-block: 1.5rem;
+				border-bottom: 1px solid var(--line);
+			}
+
+			.operator {
+				margin: 0;
+				font-size: 0.8125rem;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--muted);
+			}
+
+			.site-nav {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem 1.25rem;
+				font-size: 0.9375rem;
+			}
+
+			.site-nav a {
+				color: var(--text);
+				text-decoration: none;
+				padding-bottom: 0.125rem;
+				border-bottom: 2px solid transparent;
+			}
+
+			.site-nav a:hover {
+				border-bottom-color: var(--line);
+			}
+
+			.site-nav a[aria-current="page"] {
+				border-bottom-color: var(--accent);
+			}
+
+			main {
+				padding-block: clamp(2.5rem, 7vw, 4.5rem);
+				max-width: 44rem;
+			}
+
+			.eyebrow {
+				margin: 0 0 0.5rem;
+				font-size: 0.8125rem;
+				font-weight: 700;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--accent);
+			}
+
+			h1,
+			h2,
+			h3 {
+				font-family: var(--font-heading);
+				font-weight: 400;
+				line-height: 1.2;
+				text-wrap: balance;
+			}
+
+			h1 {
+				margin: 0;
+				font-size: clamp(2rem, 6vw, 2.75rem);
+				letter-spacing: -0.015em;
+			}
+
+			h2 {
+				margin: 2.5rem 0 0.75rem;
+				font-size: clamp(1.375rem, 3.5vw, 1.625rem);
+			}
+
+			h3 {
+				margin: 1.75rem 0 0.5rem;
+				font-size: 1.125rem;
+				font-family: var(--font-body);
+				font-weight: 700;
+			}
+
+			.lede {
+				margin: 1rem 0 0;
+				font-size: clamp(1.0625rem, 2.5vw, 1.1875rem);
+				color: var(--muted);
+			}
+
+			.effective {
+				margin: 1.25rem 0 0;
+				padding-top: 1rem;
+				border-top: 1px solid var(--line);
+				font-size: 0.875rem;
+				color: var(--muted);
+			}
+
+			p,
+			ul,
+			ol {
+				margin-block: 0.875rem;
+			}
+
+			ul,
+			ol {
+				padding-left: 1.35rem;
+			}
+
+			li + li {
+				margin-top: 0.4rem;
+			}
+
+			strong {
+				font-weight: 650;
+			}
+
+			a {
+				color: var(--accent);
+				text-decoration: underline;
+				text-underline-offset: 0.15em;
+				text-decoration-thickness: 1px;
+			}
+
+			a:hover {
+				text-decoration-thickness: 2px;
+			}
+
+			:focus-visible {
+				outline: 3px solid var(--focus);
+				outline-offset: 3px;
+			}
+
+			.contact {
+				margin-top: 1.25rem;
+				padding: 1.125rem 1.25rem;
+				border: 1px solid var(--line);
+				border-left: 3px solid var(--accent);
+			}
+
+			.contact p {
+				margin: 0;
+			}
+
+			.contact p + p {
+				margin-top: 0.5rem;
+			}
+
+			.page-footer {
+				padding-block: 1.5rem 2.5rem;
+				border-top: 1px solid var(--line);
+				font-size: 0.875rem;
+				color: var(--muted);
+			}
+
+			.page-footer p {
+				margin: 0;
+			}
+
+			.page-footer p + p {
+				margin-top: 0.4rem;
+			}
+
+			.page-footer a {
+				color: inherit;
+			}
+
+			@media print {
+				:root {
+					--bg: #fff;
+					--text: #000;
+					--muted: #333;
+					--line: #bbb;
+					--accent: #000;
+				}
+
+				.page-header nav,
+				.skip-link {
+					display: none;
+				}
+
+				main {
+					padding-block: 1rem;
+				}
+
+				a {
+					color: inherit;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<header class="page-header">
+			<p class="operator">Sanan Maarouf &middot; Sigillo at sanan.no</p>
+			<nav class="site-nav" aria-label="Legal pages">
+				<a href="/privacy/" aria-current={current === 'privacy' ? 'page' : undefined}>Privacy</a>
+				<a href="/terms/" aria-current={current === 'terms' ? 'page' : undefined}>Terms</a>
+			</nav>
+		</header>
+		<main id="main">
+			<slot />
+		</main>
+		<footer class="page-footer">
+			<p>Operated by Sanan Maarouf in Norway. Effective 29 November 2026.</p>
+			<p>
+				<a href="/privacy/">Privacy Policy</a> &middot;
+				<a href="/terms/">Terms of Service</a> &middot;
+				<a href="https://www.linkedin.com/in/sanan-maarouf/">LinkedIn message</a>
+			</p>
+		</footer>
+	</body>
+</html>

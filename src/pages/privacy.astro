@@ -1,0 +1,278 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+---
+
+<LegalLayout
+	title="Privacy Policy — Sigillo at sanan.no"
+	description="How Sanan Maarouf's self-hosted Sigillo instance and its authentication provider handle personal data and Google sign-in information."
+	current="privacy"
+>
+	<p class="eyebrow">Privacy policy</p>
+	<h1>Privacy Policy</h1>
+	<p class="lede">
+		How the self-hosted Sigillo services at <strong>auth.sanan.no</strong> and <strong>secrets.sanan.no</strong> handle
+		personal data, including information received through Google sign-in.
+	</p>
+	<p class="effective">Effective 29 November 2026</p>
+
+	<h2>1. Who this policy covers</h2>
+	<p>
+		These services are run by Sanan Maarouf in Norway. This policy covers:
+	</p>
+	<ul>
+		<li>
+			<strong>auth.sanan.no</strong> — the authentication provider that handles Google
+			sign-in and issues its own sessions and access tokens to the secrets app.
+		</li>
+		<li>
+			<strong>secrets.sanan.no</strong> — my self-hosted instance of Sigillo, an
+			open-source secrets manager.
+		</li>
+	</ul>
+	<p>
+		Together I call them “the services”. For the purposes of the EU/EEA General Data
+		Protection Regulation (GDPR), I am the data controller for the personal data described
+		here. The corresponding Google OAuth application is named <strong>Sigillo</strong>.
+	</p>
+	<p>
+		This policy does <strong>not</strong> cover the upstream Sigillo project, its hosted
+		service at sigillo.dev, other Sigillo instances, Google, Cloudflare, or any other
+		third-party website. Those services have their own terms and privacy policies.
+	</p>
+
+	<h2>2. Information I process</h2>
+
+	<h3>Google sign-in data</h3>
+	<p>
+		When you choose to sign in with Google, Google shares a basic account profile with the
+		authentication provider under the OpenID Connect scopes <strong>openid</strong>, <strong>email</strong> and <strong>profile</strong>.
+		Depending on your Google account and
+		what Google returns, this can include:
+	</p>
+	<ul>
+		<li>a stable Google account identifier;</li>
+		<li>your email address and whether it is verified;</li>
+		<li>your name and profile image, if your account has one.</li>
+	</ul>
+	<p>
+		The authentication provider stores this account record, together with session records
+		containing the session identifier, IP address, browser user agent and timestamps.
+		Depending on the sign-in flow and Google's response, Google-issued tokens such as an ID
+		token or access token may also be stored so that sign-in can be completed and maintained.
+		This Google sign-in data is transmitted over HTTPS, and access to stored account and
+		session records is limited by the services' authentication and access controls.
+	</p>
+	<p>
+		<strong>I never receive or store your Google password.</strong> Under the sign-in-only
+		configuration used here, I do not request access to Gmail, Google Drive, Google Calendar,
+		YouTube, contacts or other Google services, and I do not use Google user data for
+		advertising, profiling or any purpose unrelated to signing you in.
+	</p>
+	<p>
+		My use of information received from Google APIs adheres to the{' '}
+		<a href="https://developers.google.com/terms/api-services-user-data-policy"
+			>Google API Services User Data Policy</a
+		>, including the Limited Use requirements. Google's own handling of your data is governed
+		by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and{' '}
+		<a href="https://policies.google.com/terms">Google Terms of Service</a>.
+	</p>
+
+	<h3>Account and service data</h3>
+	<p>Inside the services I also process:</p>
+	<ul>
+		<li>
+			your user record (name, email address and profile image if one was supplied),
+			organization and project memberships, and assigned roles;
+		</li>
+		<li>
+			OAuth client registrations, consent records, approval requests and passkey records used
+			to authorize access;
+		</li>
+		<li>
+			hashed API tokens, device-flow codes and session metadata used by the browser, CLI and
+			API;
+		</li>
+		<li>
+			the secret names and encrypted values you or your team store, and an append-only audit
+			history of secret changes with user or token attribution. Secret values are encrypted
+			with AES-256-GCM by the application before they are stored.
+		</li>
+	</ul>
+	<p>
+		Encrypted secret values are distinct from your Google data. They are content that you
+		choose to store in the secrets manager, not information obtained from Google.
+	</p>
+
+	<h3>Technical and security data</h3>
+	<p>
+		The services and their hosting provider generate ordinary technical data such as IP
+		addresses, request metadata, error and security logs, and timestamps. I use this to keep
+		the services working, investigate failures, and detect abuse.
+	</p>
+
+	<h2>3. How I use information</h2>
+	<ul>
+		<li>to authenticate you with Google and create and maintain your session;</li>
+		<li>
+			to pass your identity and, where applicable, access and refresh tokens issued by the
+			authentication provider — not by Google — to the secrets app after you approve an
+			authorization request;
+		</li>
+		<li>to enforce organization, project and approval access controls;</li>
+		<li>to operate, secure, troubleshoot and audit the services;</li>
+		<li>to prevent fraud, abuse and unauthorized access; and</li>
+		<li>to comply with legal obligations and enforce the Terms of Service.</li>
+	</ul>
+	<p>
+		I do not sell or rent personal data. I do not use Google data for advertising,
+		ad-targeting, profiling or any purpose unrelated to providing sign-in and the services.
+		I do not share Google user data with third parties except as described below.
+	</p>
+
+	<h2>4. Legal bases</h2>
+	<p>Where GDPR applies, I rely on:</p>
+	<ul>
+		<li>
+			<strong>performance of a contract or steps at your request</strong> — to provide
+			sign-in and the secrets service you ask to use;
+		</li>
+		<li>
+			<strong>legitimate interests</strong> — to secure the services, prevent abuse,
+			troubleshoot and maintain audit records;
+		</li>
+		<li><strong>consent</strong> — where I ask for it, including when you authorize an app;</li>
+		<li><strong>legal obligation</strong> — where I must retain or disclose information by law.</li>
+	</ul>
+
+	<h2>5. Cookies and similar storage</h2>
+	<p>
+		These legal pages do not set cookies and load no third-party resources. The
+		authentication provider and secrets app use cookies for authentication, session
+		management, and protection against cross-site request forgery. I do not add advertising
+		or analytics trackers to the services.
+	</p>
+	<p>
+		Signing in takes place on Google's own pages, where Google's cookie and privacy practices
+		apply.
+	</p>
+
+	<h2>6. Sharing</h2>
+	<p>I share personal data only in these limited situations:</p>
+	<ul>
+		<li>
+			<strong>Cloudflare</strong> — the services run on Cloudflare Workers with D1 databases,
+			so Cloudflare processes and stores data as the hosting and network provider.
+		</li>
+		<li>
+			<strong>Apps you authorize</strong> — after you approve an OAuth consent request, the
+			authentication provider gives the requesting app your identity and its own tokens, not
+			your Google account tokens, as needed for that authorization.
+		</li>
+		<li>
+			<strong>Legal and safety</strong> — where required by law, legal process, or necessary
+			to protect the rights, safety or security of users, the services or others. I will
+			limit any disclosure to what is required.
+		</li>
+	</ul>
+	<p>
+		I do not sell personal data and do not share Google user data with advertisers, data
+		brokers or other third parties for their own purposes.
+	</p>
+
+	<h2>7. Storage, transfers and retention</h2>
+	<p>
+		The services are hosted on Cloudflare's global network. Cloudflare may process or store
+		data in locations outside Norway or the EEA according to its infrastructure and its own
+		policies. I do not select, control or promise a specific storage region. Cloudflare's
+		privacy policy and data processing terms describe its own safeguards.
+	</p>
+	<p>
+		I keep personal data for as long as needed for the purposes above: while your account is
+		active, while the services are provided, and afterwards only as needed for security,
+		audit, dispute resolution or legal obligations.
+	</p>
+	<p>
+		Some records may outlive account deletion. Backup copies may remain until they are
+		overwritten, security and error logs may be kept for operational and abuse investigations,
+		and audit entries may be retained to preserve the integrity of the log. The secrets app
+		records changes in an append-only history: deleting a secret records a deletion event,
+		but earlier encrypted entries may remain in that history and in backups.
+	</p>
+	<p>
+		I have not set a single fixed retention period for every record, because the appropriate
+		period depends on the type of data and why it is kept.
+	</p>
+
+	<h2>8. Your choices and rights</h2>
+
+	<h3>Google account connections</h3>
+	<p>
+		You can review or revoke this app's access to your Google account at{' '}
+		<a href="https://myaccount.google.com/permissions">Google Account permissions</a>.
+		Revoking access removes the app's existing Google authorization. It does not
+		automatically sign you out of an active session, and a later sign-in may ask you to
+		authorize the app again. It also does{' '}
+		<strong>not</strong> by itself delete the account record, sessions or other data already
+		stored in the services — request deletion separately using the contact details below.
+	</p>
+
+	<h3>Your data protection rights</h3>
+	<p>Where GDPR applies, you have the right to:</p>
+	<ul>
+		<li>access the personal data I hold about you and receive a copy;</li>
+		<li>have inaccurate data corrected;</li>
+		<li>have your data deleted;</li>
+		<li>restrict or object to processing;</li>
+		<li>receive certain data in a portable format;</li>
+		<li>withdraw consent at any time, without affecting processing already carried out; and</li>
+		<li>
+			complain to the Norwegian Data Protection Authority,{' '}
+			<a href="https://www.datatilsynet.no/en/">Datatilsynet</a>, or to the supervisory
+			authority in your country of residence.
+		</li>
+	</ul>
+	<p>
+		To exercise these rights, send me a LinkedIn message using the contact link below. I may
+		need to verify that you control the Google account concerned before acting on a request.
+		I will respond within the time required by applicable law.
+	</p>
+	<p>
+		You can also delete individual secrets in the app and revoke API tokens or passkeys there
+		without contacting me.
+	</p>
+
+	<h2>9. Security</h2>
+	<p>
+		The services use HTTPS, Cloudflare's network protections, session controls, access checks,
+		audit logging, and AES-256-GCM encryption for stored secret values. No service can
+		guarantee perfect security, and you should not treat this instance as a sole copy of
+		anything important.
+	</p>
+	<p>
+		If you believe you have found a vulnerability, please contact me privately through
+		LinkedIn rather than testing against data that is not yours.
+	</p>
+
+	<h2>10. Changes to this policy</h2>
+	<p>
+		I may update this policy to reflect changes to the services or the law. The effective date
+		at the top will change, and the current version will always be published at this address.
+		If a change materially affects how Google sign-in data is used, I will notify you in the
+		app before the change takes effect.
+	</p>
+
+	<h2>11. Contact</h2>
+	<div class="contact">
+		<p>
+			<strong>Sanan Maarouf</strong> — operator of auth.sanan.no and secrets.sanan.no
+		</p>
+		<p>
+			Privacy, access and deletion requests:
+			<a href="https://www.linkedin.com/in/sanan-maarouf/">LinkedIn message</a>
+		</p>
+		<p>
+			Please do not include secret values, passwords, API tokens or other sensitive data in a
+			LinkedIn message.
+		</p>
+	</div>
+</LegalLayout>

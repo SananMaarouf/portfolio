@@ -1,0 +1,205 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+---
+
+<LegalLayout
+	title="Terms of Service — Sigillo at sanan.no"
+	description="Terms for using Sanan Maarouf's self-hosted Sigillo secrets manager and authentication provider at sanan.no."
+	current="terms"
+>
+	<p class="eyebrow">Terms of service</p>
+	<h1>Terms of Service</h1>
+	<p class="lede">
+		The rules for using the self-hosted Sigillo services at <strong>auth.sanan.no</strong> and <strong>secrets.sanan.no</strong>.
+	</p>
+	<p class="effective">Effective 29 November 2026</p>
+
+	<h2>1. These terms and what they cover</h2>
+	<p>
+		These terms are an agreement between you and Sanan Maarouf (“I”, “me”), the operator of the
+		services, who runs them as personal projects in Norway. They cover:
+	</p>
+	<ul>
+		<li>
+			<strong>auth.sanan.no</strong> — the authentication provider used to sign in with Google
+			and to authorize connected apps; and
+		</li>
+		<li>
+			<strong>secrets.sanan.no</strong> — my self-hosted instance of Sigillo, an open-source
+			secrets manager.
+		</li>
+	</ul>
+	<p>
+		By signing in to or using the services, you agree to these terms. If you do not agree, do
+		not use them.
+	</p>
+	<p>
+		These terms do <strong>not</strong> cover the upstream Sigillo project, its hosted service
+		at sigillo.dev, any other Sigillo instance, Google, Cloudflare, or apps and websites you
+		reach through the services. Those are separate services with their own terms.
+	</p>
+
+	<h2>2. Accounts and authorized access</h2>
+	<p>
+		You must sign in with a Google account that you are authorized to use. You may access only
+		the organizations, projects, environments and secrets that you have been given permission
+		to access.
+	</p>
+	<p>
+		You are responsible for keeping your Google account, passkeys, API tokens, device codes and
+		other credentials confidential. Do not share them or let anyone else use your access.
+		You are responsible for activity carried out through your account, except to the extent
+		the law says otherwise. Tell me promptly through the contact link below if you believe
+		your access has been compromised.
+	</p>
+	<p>
+		If you access the services through an organization or team, its owners or administrators
+		control membership and permissions. They can grant or remove your access, and they may be
+		able to see information about your membership and activity.
+	</p>
+
+	<h2>3. Your secrets and content</h2>
+	<p>
+		You keep ownership of the secrets and other content you store. You are responsible for it
+		and for making sure you have the right to store it and that doing so is lawful.
+	</p>
+	<p>
+		Secret values are encrypted with AES-256-GCM before storage. This is not a zero-knowledge
+		system: the instance holds the encryption key and the configuration needed to decrypt
+		values for authorized use. Encryption reduces risk; it does not make stored data
+		impossible to access.
+	</p>
+	<p>
+		<strong>Keep your own copies of anything important.</strong> This is a small, self-hosted
+		service, not a guaranteed backup system. Data can be lost through operator error, software
+		bugs, lost or rotated encryption keys, failed migrations or provider failures, and some
+		loss may be irreversible. Do not use the services as the only place you keep a secret or
+		other critical record.
+	</p>
+	<p>
+		The secrets app keeps an append-only history of changes for auditing. Deleting a secret
+		records a deletion event, but earlier encrypted entries may remain in that history and in
+		backups. Do not store data that you are legally prohibited from storing, or data whose
+		exposure would cause harm you are not prepared to accept.
+	</p>
+
+	<h2>4. Acceptable use</h2>
+	<p>You must not:</p>
+	<ul>
+		<li>use the services for unlawful, fraudulent or infringing activity;</li>
+		<li>
+			access, attempt to access or disclose another person's account, secrets or data without
+			authorization;
+		</li>
+		<li>
+			probe, scan, overload or test the security or availability of the services without my
+			prior permission;
+		</li>
+		<li>bypass or attempt to bypass authentication, authorization or approval controls;</li>
+		<li>upload or distribute malware, or use the services to attack or disrupt other systems;</li>
+		<li>use the services to send spam or to abuse Google, Cloudflare or other providers; or</li>
+		<li>resell the services or present them as your own hosted offering.</li>
+	</ul>
+	<p>
+		I may remove content or restrict access that violates these rules, creates a security risk,
+		or exposes me or others to legal liability.
+	</p>
+
+	<h2>5. Availability, changes and suspension</h2>
+	<p>
+		The services are provided on a best-effort basis. I do not promise any
+		specific level of uptime, performance, capacity or availability, and I do not offer a
+		service-level agreement. Access may be interrupted by maintenance, software changes,
+		Google sign-in problems, Cloudflare outages, network failures, security incidents or
+		other causes.
+	</p>
+	<p>
+		I may change, limit, suspend or discontinue any part of the services. I may also suspend or
+		end your access if you breach these terms, if required by law, or if needed to protect the
+		services, other users or myself. Where practical I will give reasonable notice, but I may
+		act immediately when a security, legal or abuse issue requires it.
+	</p>
+	<p>
+		You are responsible for exporting or copying anything you need before you stop using the
+		services or before they are changed or discontinued. I do not promise that data will be
+		preserved indefinitely.
+	</p>
+
+	<h2>6. Third-party services</h2>
+	<p>
+		The services depend on third parties. Google provides sign-in and is governed by Google's
+		own terms and privacy policy. Cloudflare provides hosting, databases and network
+		protection under its own terms. Apps you authorize through the authentication provider are
+		separate third parties, and their use of your data is governed by their own policies.
+	</p>
+	<p>I am not responsible for the acts, omissions or availability of those third parties.</p>
+
+	<h2>7. Privacy</h2>
+	<p>
+		The <a href="/privacy/">Privacy Policy</a> explains what personal data the services
+		process, why, and how to exercise your rights. It forms part of these terms.
+	</p>
+
+	<h2>8. Disclaimers</h2>
+	<p>
+		To the extent permitted by law, the services are provided “as is” and “as available”,
+		without warranties of merchantability, fitness for a particular purpose, accuracy,
+		non-infringement, or uninterrupted or error-free operation. I do not warrant that data will
+		never be lost, that access will always be available, or that security will be perfect.
+	</p>
+	<p>
+		Nothing in these terms excludes or limits any warranty, right or remedy that cannot
+		lawfully be excluded or limited, including mandatory consumer rights.
+	</p>
+
+	<h2>9. Limitation of liability</h2>
+	<p>
+		Nothing in these terms excludes or limits my liability for intent or gross negligence, for
+		death or personal injury, for breach of mandatory consumer rights, or for any other
+		liability that cannot be excluded or limited under Norwegian law.
+	</p>
+	<p>
+		To the extent permitted by law, I am not liable for indirect or consequential losses, loss
+		of profit, revenue or goodwill, or loss or corruption of data. I am also not liable for
+		failures caused by third-party services, your own systems or credentials, or events beyond
+		my reasonable control.
+	</p>
+
+	<h2>10. Ending use</h2>
+	<p>
+		You may stop using the services at any time. You can revoke this app's access to your
+		Google account, and you can ask me to delete your account data as described in the{' '}
+		<a href="/privacy/">Privacy Policy</a>.
+	</p>
+	<p>
+		If your access ends, the provisions that by their nature should survive — including your
+		responsibilities for content you stored, disclaimers, limitation of liability and
+		governing law — continue to apply.
+	</p>
+
+	<h2>11. Changes to these terms</h2>
+	<p>
+		I may update these terms to reflect changes to the services or the law. The effective date
+		at the top will change, and the current version will always be published at this address.
+		If a change is material, I will provide notice in the app where practical. Continuing to
+		use the services after a change means you accept the updated terms.
+	</p>
+
+	<h2>12. Governing law and contact</h2>
+	<p>
+		These terms are governed by Norwegian law. Disputes may be brought before the ordinary
+		Norwegian courts, without depriving you of mandatory protections available in your country
+		of residence.
+	</p>
+	<div class="contact">
+		<p><strong>Sanan Maarouf</strong> — operator of auth.sanan.no and secrets.sanan.no</p>
+		<p>
+			Questions about these terms:
+			<a href="https://www.linkedin.com/in/sanan-maarouf/">LinkedIn message</a>
+		</p>
+		<p>
+			Please do not include secret values, passwords, API tokens or other sensitive data in a
+			LinkedIn message.
+		</p>
+	</div>
+</LegalLayout>
